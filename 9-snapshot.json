@@ -1,0 +1,45 @@
+{
+  "mode": "sample",
+  "asOf": "2026-12-09",
+  "generatedAt": "2026-12-09T20:00:00+03:00",
+  "note": "Illustrative end-of-day values for prototype testing. Not live market data. Replace with the nightly build (scripts/build-snapshot.mjs) before anyone relies on it.",
+  "fx": { "USDSAR": 3.75, "asOf": "2026-12-09", "note": "Peg, illustrative" },
+  "sources": [
+    {
+      "id": "saudi-exchange",
+      "label": "Saudi Exchange (Tadawul) end-of-day",
+      "status": "sample",
+      "detail": "EOD files require an unblocked client; direct fetch from a datacentre IP returned HTTP 403 in testing on 2026-12-09."
+    },
+    {
+      "id": "twelvedata",
+      "label": "Twelve Data (US end-of-day)",
+      "status": "needs_key",
+      "detail": "Endpoint reachable; returns HTTP 401 without an API key. No key configured in this build."
+    },
+    {
+      "id": "cme",
+      "label": "CME daily settlements (US futures)",
+      "status": "sample",
+      "detail": "Public settlements page returned HTTP 403 (scraping block) from this host on 2026-12-09."
+    }
+  ],
+  "instruments": [
+    { "key": "tasi", "symbol": "TASI", "name": "Tadawul All Share Index", "market": "sa", "cls": "equity", "currency": "SAR", "close": 11240.6, "prevClose": 11186.2, "vol1y": 0.16, "source": "saudi-exchange" },
+    { "key": "mt30", "symbol": "MT30", "name": "MT30 index futures, front month", "market": "sa", "cls": "index-futures", "currency": "SAR", "close": 11198.0, "prevClose": 11144.0, "vol1y": 0.17, "source": "saudi-exchange", "note": "Notional exposure, margined" },
+    { "key": "aramco", "symbol": "2222", "name": "Saudi Aramco", "market": "sa", "cls": "equity", "currency": "SAR", "close": 27.85, "prevClose": 27.70, "vol1y": 0.20, "source": "saudi-exchange" },
+    { "key": "rajhi", "symbol": "1120", "name": "Al Rajhi Bank", "market": "sa", "cls": "equity", "currency": "SAR", "close": 92.40, "prevClose": 91.10, "vol1y": 0.24, "source": "saudi-exchange" },
+    { "key": "sa-stock-fut", "symbol": "SSF", "name": "Saudi single-stock futures (Aramco, Al Rajhi)", "market": "sa", "cls": "stock-futures", "currency": "SAR", "close": 100.0, "prevClose": 100.0, "vol1y": 0.23, "source": "saudi-exchange", "note": "Index level of the tracked basket, not a traded price" },
+    { "key": "sa-sukuk", "symbol": "SUKUK3Y", "name": "SAR sukuk, ~3 year", "market": "sa", "cls": "bonds", "currency": "SAR", "close": 98.60, "prevClose": 98.64, "vol1y": 0.04, "source": "saudi-exchange", "duration": 2.6 },
+    { "key": "sa-reit", "symbol": "REIT", "name": "Saudi REIT index", "market": "sa", "cls": "reits", "currency": "SAR", "close": 5120.0, "prevClose": 5090.0, "vol1y": 0.19, "source": "saudi-exchange" },
+    { "key": "sar-cash", "symbol": "SAR", "name": "SAR cash and murabaha", "market": "sa", "cls": "cash", "currency": "SAR", "close": 100.0, "prevClose": 100.0, "vol1y": 0.005, "source": "saudi-exchange" },
+    { "key": "spx", "symbol": "SPX", "name": "S&P 500", "market": "us", "cls": "equity", "currency": "USD", "close": 6120.0, "prevClose": 6085.0, "vol1y": 0.15, "source": "twelvedata" },
+    { "key": "ndx", "symbol": "NDX", "name": "Nasdaq 100", "market": "us", "cls": "equity", "currency": "USD", "close": 21450.0, "prevClose": 21300.0, "vol1y": 0.20, "source": "twelvedata" },
+    { "key": "es", "symbol": "ES", "name": "E-mini S&P 500 futures, front month", "market": "us", "cls": "index-futures", "currency": "USD", "close": 6118.0, "prevClose": 6082.0, "vol1y": 0.15, "source": "cme", "note": "Notional exposure, margined" },
+    { "key": "nq", "symbol": "NQ", "name": "E-mini Nasdaq 100 futures, front month", "market": "us", "cls": "index-futures", "currency": "USD", "close": 21440.0, "prevClose": 21290.0, "vol1y": 0.20, "source": "cme" },
+    { "key": "cl", "symbol": "CL", "name": "WTI crude futures, front month", "market": "us", "cls": "commodity-futures", "currency": "USD", "close": 68.40, "prevClose": 69.10, "vol1y": 0.33, "source": "cme" },
+    { "key": "gc", "symbol": "GC", "name": "Gold futures, front month", "market": "us", "cls": "commodity-futures", "currency": "USD", "close": 3180.0, "prevClose": 3150.0, "vol1y": 0.16, "source": "cme" },
+    { "key": "ust", "symbol": "UST7-10", "name": "US Treasuries, 7-10 year", "market": "us", "cls": "bonds", "currency": "USD", "close": 96.20, "prevClose": 96.00, "vol1y": 0.07, "source": "twelvedata", "duration": 7.2 },
+    { "key": "usd-cash", "symbol": "USD", "name": "USD cash and T-bills", "market": "us", "cls": "cash", "currency": "USD", "close": 100.0, "prevClose": 100.0, "vol1y": 0.005, "source": "twelvedata" }
+  ]
+}
