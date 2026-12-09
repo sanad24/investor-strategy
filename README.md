@@ -1,50 +1,30 @@
 # investor-strategy
 
-A bilingual (Arabic / English) investment strategy questionnaire that returns a
-different allocation for each macro path across Saudi and US markets, futures
-included. Runs as a Telegram Mini App and degrades to a normal web page.
+A Telegram Mini App (and plain web page) that turns nine questions about an
+investor into five macro-path scenarios across the Saudi and US markets.
 
-Open `index.html` — it is self-contained, no build step, no server code.
-
-## What it does
-
-Nine questions (capital and base currency, horizon, risk tolerance, maximum
-acceptable drawdown, money needed within a year, monthly income draw, income
-versus growth, markets, futures in or out), then:
-
-- a base allocation across Saudi and US sleeves: equities, index futures,
-  single-stock futures, sukuk, Treasuries, REITs, gold and crude futures, cash;
-- five macro paths (oil-led risk-on, global growth scare, higher for longer,
-  oil slump, inflation shock), each with its own tilted allocation, its
-  12-month return, the worst dip inside it, and a flag when that dip breaches
-  the drawdown the investor said they could sit through;
-- what stays in every path, futures notional against a 25% cap, the risks, the
-  assumptions and a disclaimer.
-
-Everything is a scenario with reasoning. Nothing here recommends buying or
-selling anything.
+The page shows, for each macro path, how a portfolio would be split across
+asset classes and markets, the reasoning behind that split, the drawdown that
+path implies, and the risks attached to it. It never says buy or sell: the
+output is a set of scenarios for a conversation, not a recommendation.
 
 ## Files
 
-    index.html        the built app (single file, what Pages serves)
-    src/App.tsx       screens, questionnaire, output, language switch
-    src/engine.ts     allocation, factor model, the five paths, drawdowns
-    src/strings.ts    every user-visible string, English and Arabic
-    src/kit.tsx       stand-ins for the hosted-file components
-    snapshot.json     end-of-day data behind the page (sample values today)
+    index.html      the whole app: markup, styles and the bundled script
+    snapshot.json   end-of-day market data the page is built from
+    README.md       this file
 
-## Rebuilding after a source change
+## Languages
 
-    npm i react@18 react-dom@18 esbuild
-    node build.mjs        # writes index.html
+Arabic (right-to-left, default) and English, switchable on every screen
+without losing answers. Arabic is hand-written, not machine translated.
 
 ## Data
 
-End-of-day only, never a live feed: the page reads the snapshot bundled at
-build time, so nothing calls a data API while someone is using it. The values
-in `snapshot.json` are illustrative and the page says so.
-
-Sources and their state as observed on 2026-12-09:
+End-of-day only. The page never calls a market data API while in use; the
+numbers come from `snapshot.json`, which is bundled at build time. The values
+in the committed snapshot are illustrative sample values and the page labels
+them as such. Sources intended for the nightly snapshot:
 
 | Source | State | Note |
 | --- | --- | --- |
@@ -52,8 +32,15 @@ Sources and their state as observed on 2026-12-09:
 | Twelve Data (US) | needs key | HTTP 401 without an API key |
 | CME daily settlements | blocked | HTTP 403, scripted access refused |
 
+## Telegram
+
+The page loads the Telegram WebApp SDK and calls ready()/expand() when it runs
+inside Telegram. Outside Telegram it works as a normal web page. The SDK only
+populates initData inside Telegram, so that part can only be checked by
+opening the page from the bot.
+
 ## Limits
 
-- No fees, financing, roll cost, zakat or tax are modelled.
-- Volatility per sleeve is a stated assumption, not measured from the snapshot yet.
-- Nothing is stored: the investor's answers live in the page for the session.
+- No fees, commissions, financing, roll costs, zakat or tax are modelled.
+- Futures are modelled as margined notional exposure capped at 25% of capital.
+- It does not know about debts, other assets, or the investor's tax position.
